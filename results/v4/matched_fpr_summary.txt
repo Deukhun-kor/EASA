@@ -1,0 +1,42 @@
+[v4c] 2 % re-run vs round-1 file: 60 rows, max |dF1| = 0, max |dFPR| = 0
+
+[v4c] executed operating points (means over seeds)
+setting score  target  n  cal_fpr  converged    fpr  fpr_sd     f1  recall  precision  false_quarantine  cross_site  tau_L2
+    v4c  easa   0.020 30   0.0177     0.8333 0.0276  0.0232 0.7612  0.7874     0.7546            0.0354      0.6966  0.6297
+    v4c  easa   0.030 30   0.0303     0.8667 0.0367  0.0268 0.7365  0.8004     0.7041            0.0507      0.7317  0.6490
+    v4c  easa   0.040 30   0.0428     0.8000 0.0508  0.0319 0.6928  0.8054     0.6280            0.0755      0.7212  0.6594
+    v4c  easa   0.060 30   0.0615     0.8667 0.0767  0.0337 0.6338  0.8350     0.5246            0.1005      0.7834  0.6887
+    v4c    ph   0.005 30   0.0150     0.3333 0.0326  0.0258 0.7420  0.7888     0.7268            0.0449      0.7169  0.4539
+    v4c    ph   0.010 30   0.0146     0.6333 0.0294  0.0241 0.7598  0.8002     0.7435            0.0389      0.7053  0.4651
+    v4c    ph   0.015 30   0.0172     0.8000 0.0343  0.0235 0.7450  0.8080     0.7115            0.0461      0.7276  0.4793
+    v4c    ph   0.020 30   0.0215     0.7667 0.0455  0.0257 0.7106  0.8170     0.6459            0.0587      0.7333  0.4903
+[v4c] EASA-PH: realised FPR not monotone in the target in 16 of 30 seeds
+[v4c] EASA: realised FPR not monotone in the target in 15 of 30 seeds
+
+[v4c] EASA-PH read at the FPR of EASA (f* = FPR of EASA at 2 %); seeds by kind: {'unsupported': 14, 'observed': 14, 'ambiguous': 2}
+   observed      n = 14/30  f* 1.4 % [0.0, 3.4]  F1 EASA 0.804 vs EASA-PH 0.825  dF1 -0.021 [-0.035, -0.005]  p = 0.0134  +2/-12  dRecall -0.035 [-0.057, -0.010]  (mean |resid FPR| 0.03 pp)
+   interpolated  n = 0
+
+[v4c] secondary: EASA read at the FPR of EASA-PH; seeds by kind: {'interpolated': 12, 'observed': 10, 'unsupported': 7, 'ambiguous': 1}
+   observed      n = 10/30  f* 3.9 % [0.0, 6.3]  F1 EASA 0.740 vs EASA-PH 0.739  dF1 +0.001 [-0.013, +0.017]  p = 1  +4/-6  dRecall +0.005 [-0.022, +0.034]  (mean |resid FPR| 0.06 pp)
+   interpolated  n = 12/30  f* 4.7 % [0.9, 8.4]  F1 EASA 0.683 vs EASA-PH 0.700  dF1 -0.018 [-0.034, -0.002]  p = 0.0425  +2/-10  dRecall -0.031 [-0.059, -0.002]  (bracket width mean 3.95 pp, max 7.73 pp)
+[ton] 2 % re-run vs round-1 file: 60 rows, max |dF1| = 0, max |dFPR| = 0
+
+[ton] executed operating points (means over seeds)
+setting score  target  n  cal_fpr  converged    fpr  fpr_sd     f1  recall  precision  false_quarantine  cross_site  tau_L2
+    ton  easa   0.020 30   0.0320     0.2333 0.1313  0.0997 0.5196  0.7282     0.4946            0.1784      0.7422  0.3704
+    ton  easa   0.040 30   0.0366     0.4333 0.1405  0.1021 0.5211  0.7626     0.4837            0.1877      0.7829  0.3865
+    ton  easa   0.080 30   0.0524     0.5333 0.1714  0.1060 0.4740  0.7678     0.4218            0.2195      0.7866  0.4154
+    ton    ph   0.005 30   0.0598     0.1000 0.2181  0.0998 0.4599  0.8343     0.3307            0.3017      0.8550  0.1405
+    ton    ph   0.010 30   0.0609     0.1333 0.2278  0.1020 0.4559  0.8470     0.3258            0.2951      0.8569  0.1466
+    ton    ph   0.020 30   0.0624     0.1333 0.2207  0.1008 0.4728  0.8624     0.3417            0.2918      0.8862  0.1554
+[ton] EASA-PH: realised FPR not monotone in the target in 7 of 30 seeds
+[ton] EASA: realised FPR not monotone in the target in 13 of 30 seeds
+
+[ton] EASA-PH read at the FPR of EASA (f* = FPR of EASA at 2 %); seeds by kind: {'unsupported': 28, 'observed': 2}
+   observed      n = 2/30  f* 8.7 % [0.0, 17.4]  F1 EASA 0.266 vs EASA-PH 0.746  dF1 -0.480 [-0.825, -0.135]  p = nan  +0/-2  dRecall -0.549 [-0.827, -0.271]  (mean |resid FPR| 0.03 pp)
+   interpolated  n = 0
+
+[ton] secondary: EASA read at the FPR of EASA-PH; seeds by kind: {'unsupported': 22, 'interpolated': 5, 'observed': 3}
+   observed      n = 3/30  f* 12.2 % [0.0, 19.4]  F1 EASA 0.335 vs EASA-PH 0.670  dF1 -0.335 [-0.825, -0.044]  p = nan  +0/-3  dRecall -0.406 [-0.827, -0.120]  (mean |resid FPR| 0.23 pp)
+   interpolated  n = 5/30  f* 18.9 % [9.2, 28.4]  F1 EASA 0.491 vs EASA-PH 0.482  dF1 +0.009 [-0.003, +0.021]  p = 0.312  +3/-2  dRecall +0.018 [-0.013, +0.045]  (bracket width mean 20.80 pp, max 29.48 pp)

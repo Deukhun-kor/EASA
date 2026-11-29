@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper (preferred) or this repository."
 title: "EASA: Edge-centric Adaptive Security API — simulator, cloud service and results"
-version: 1.0.0
+version: 1.2.0
 date-released: 2026-10-10
 license: MIT
 repository-code: "https://github.com/Deukhun-kor/EASA"

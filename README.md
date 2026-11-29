@@ -57,6 +57,10 @@ New in the code (all options default to the submitted behaviour unless set in `v
 
 Results of the revision are in `results/v4/` (see its README) and the manuscript tables and figures in `figures/v4/`.
 
+## Revision round 2 (tag `v1.2-revision-2`): matched-FPR comparison of the two scores
+
+Reviewer 4 asked that the composite score (EASA) and the network-only score (EASA−PH) be compared at the same realised false-positive rate, because at the common 2 % calibration target they realise different evaluation FPRs under protocol v4c (2.8 % vs 4.6 %) and on TON_IoT (13 % vs 22 %). `run_v4/window_M.ps1` re-runs both configurations on the same 30 paired seeds across a predefined grid of calibration targets (`policy.calibrate.target_fpr`; v4c: EASA−PH 0.5/1/1.5/2 %, EASA 2/3/4/6 %; TON_IoT dataset labels: EASA−PH 0.5/1/2 %, EASA 2/4/8 %), with the complete stateful policy re-run from its initial state at every target. `scripts/matched_fpr.py` reads, in every seed, the network-only score at the realised FPR of EASA at the 2 % target (observed near-match within max(0.1 pp, 5 %), otherwise confusion-count interpolation between the two adjacent targets that bracket the reference; no extrapolation) and aggregates observed and interpolated seeds separately with seed-level bootstrap CIs (manuscript §5.10, Table 16; Supplementary Table S26). Two small code additions support it: `easa/metrics.py` writes the confusion counts `tp_L2 fp_L2 fn_L2 tn_L2` and `easa/runner.py` the calibration record `cal_target_fpr cal_fpr cal_converged` into every result row. The 2 % re-runs reproduce the round-1 result files exactly (`results/v4/matched_fpr_summary.txt`). Results: `results/v4/m_*.csv`, `matched_fpr*.csv`, `log_M.txt`; table generator `tools/make_tab_matched.py`.
+
 ## Data
 
 CIC IoT-DIAD 2024, flow-based release (`AD_Flow-based-features`), from the Canadian Institute for Cybersecurity:

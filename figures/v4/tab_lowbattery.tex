@@ -1,4 +1,4 @@
-\begin{table}[!t]
+\begin{table}[!b]
 \caption{Low-battery simulation isolating the energy-aware action selector (re-authentication counts and residual energy are model outputs)}
 \label{tab:lowbattery}
 \centering\footnotesize
@@ -12,5 +12,5 @@ EASA, selector disabled & $0.00$ & $0.00$ & $0.251 \pm 0.052$ & $0.365 \pm 0.045
 EASA & $0.77 \pm 1.22$ & $5.63 \pm 1.97$ & $0.137 \pm 0.055$ & $0.365 \pm 0.045$ & $0.736 \pm 0.106$ & $0.024 \pm 0.020$ & $0.874 \pm 0.101$ & $1260 \pm 289$ \\
 \bottomrule
 \end{tabular}}
-\tabnote{Battery-powered devices start at $e_d\sim U(0.10,0.35)$, 30 seeds, EASA with and without the selector. Deferred counts are deferred step-ups per run by outcome (cancelled, or pending at the end of the run). Residual energy is the mean fraction of capacity at the end of the run}
+\tabnote{Battery-powered devices start at $e_d\sim U(0.10,0.35)$. Results compare EASA with and without the selector over 30 seeds, with B3 as a reference. Deferred step-ups are counted per run as cancelled or still pending at the end of the run. Residual energy is the mean fraction of capacity remaining at the end of the run}
 \end{table}

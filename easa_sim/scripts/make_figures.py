@@ -500,7 +500,7 @@ def fig_trust_trace(traces_dir, out, config="EASA_full"):
         ax.plot(g["t"], g["S_net"], color="#2a78d6", lw=0.9, label="$S^{\\mathrm{net}}$")
         ax.plot(g["t"], g["S_pos"], color="#eda100", lw=0.9, label="$S^{\\mathrm{pos}}$")
         if "S_hist" in g.columns: ax.plot(g["t"], g["S_hist"], color="#7f3fbf", lw=0.9, ls="--", label="$S^{\\mathrm{hist}}$")
-        ax.fill_between(g["t"], 0, g["level"] / 3.0, step="post", color="#e34948", alpha=0.12, label="security level (0--3, scaled)")
+        ax.fill_between(g["t"], 0, g["level"] / 3.0, step="post", color="#e34948", alpha=0.12, label="security level (0\u20133, scaled)")
         att = g["attacking"].to_numpy(); tt = g["t"].to_numpy(); fams = []
         i = 0
         while i < len(att):                      # shade every campaign (contiguous attacking run) separately

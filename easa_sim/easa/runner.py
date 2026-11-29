@@ -202,6 +202,8 @@ def run_once(cfg: dict, seed: int, pool=None, save_traces: bool = False, trace_t
                      p_cal, fpr, target, res_cal["tau_L2_device_min"], res_cal["tau_L2_device_max"], tau["L2"])
         else:
             res_cal = {}
+        # calibration record (revision round 2): target, realised benign-pass FPR and whether the bisection converged
+        res_cal.update({"cal_target_fpr": target, "cal_fpr": fpr, "cal_converged": bool(fpr is not None and abs(fpr - target) <= 0.25 * target)})
         for g, (a, b, c_) in zip(gateways, saved):
             g.policy.tau = {1: tau["L1"], 2: tau["L2"], 3: tau["L3"]}
             g.policy.delta = max(tau["L1"] - tau["L2"], 1e-3)

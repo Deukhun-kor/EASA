@@ -36,6 +36,8 @@ def summarise(df: pd.DataFrame, epoch_s: float, sim_duration_s: float) -> dict:
     out["precision_L2"] = prec; out["recall_L2"] = rec
     out["f1_L2"] = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
     out["fpr_L2"] = fp / (fp + tn) if fp + tn else 0.0
+    # confusion counts behind the four rates (revision round 2: needed for operating-point interpolation)
+    out["tp_L2"] = tp; out["fp_L2"] = fp; out["fn_L2"] = fn; out["tn_L2"] = tn
     fp_all = int(((y == 0) & (yhat == 1)).sum()); tn_all = int(((y == 0) & (yhat == 0)).sum())
     out["fpr_L2_all_epochs"] = fp_all / (fp_all + tn_all) if fp_all + tn_all else 0.0
     dwell = df[ever.to_numpy() & (y == 0) & (yhat == 1)]

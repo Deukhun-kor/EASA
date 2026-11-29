@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\caption{Retrospective near-matched-FPR comparison using the composite configuration as the reference (30 candidate seed pairs)}
+\label{tab:matched}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\widebox{\begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.2cm}lcccccc@{}}
+\toprule
+Setting & Set & $n$/30 & \begin{tabular}[b]{@{}c@{}}Reference\\{}FPR (\%)\end{tabular} & Support & \begin{tabular}[b]{@{}c@{}}F1\\{}(EASA / EASA$-$PH)\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\Delta$F1 [95\% CI]\\{}(higher/lower)\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\Delta$Recall\\{}[95\% CI]\end{tabular} \\
+\midrule
+IoT-DIAD, corrected labels & observed & 14/30 & 1.4 [0.0, 3.4] & $|\Delta$FPR$|$ 0.03 pp & 0.804 / 0.825 & $-0.021$ [-0.035, -0.005] (2/12) & $-0.035$ [-0.057, -0.010] \\
+ & interpolated & 0/30 & -- & -- & -- & -- & -- \\
+TON\_IoT, dataset labels & observed & 2/30 & 8.7 [0.0, 17.4] & $|\Delta$FPR$|$ 0.03 pp & 0.266 / 0.746 & $-0.480$ (0/2) & $-0.549$ \\
+ & interpolated & 0/30 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\tabnote{The reference FPR is the realised evaluation FPR of the fixed score at the 2\% target in each seed. Reference FPRs are reported as percentages (mean [minimum, maximum] over the seeds of the set). In the matching rule, $f_{\mathrm{cand}}$ and $f_{\mathrm{ref}}$ are expressed as fractions. Observed: an executed point of the moved score with $|f_{\mathrm{cand}} - f_{\mathrm{ref}}| \le \max(0.001, 0.05\,f_{\mathrm{ref}})$, with the mean residual $|\Delta$FPR$|$ as support. Interpolated: confusion counts interpolated between the two adjacent targets that bracket the reference with identical denominators, with the mean and maximum bracket width as support, and recall and F1 are recomputed from the interpolated counts. The remaining seeds lack an eligible observed match or a unique interpolation bracket. $\Delta$ is the paired mean difference EASA $-$ EASA$-$PH over the seeds of the set, with a seed-level percentile bootstrap 95\% CI (2,000 resamples), omitted for sets of fewer than five seeds, which are descriptive only. Recall is over all attack epochs. Interpolated values are operating-point estimates, not measurements. The reverse reference (composite score read at the FPR of the network-only score) is a secondary sensitivity analysis in Table~S27, and Table~S26 summarises the results at each executed calibration-target setting over 30 seeds}
+\end{table}

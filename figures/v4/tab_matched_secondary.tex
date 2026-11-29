@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\caption{Secondary comparison using the network-only configuration as the FPR reference (main text, Table~16, reverse reference)}
+\label{tab:matched-secondary}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\widebox{\begin{tabular}{@{}>{\raggedright\arraybackslash}m{2.0cm}lcc>{\centering\arraybackslash}m{2.0cm}ccc@{}}
+\toprule
+Setting & Set & $n$/30 & \begin{tabular}[b]{@{}c@{}}Reference\\{}FPR (\%)\end{tabular} & Support & \begin{tabular}[b]{@{}c@{}}F1\\{}(EASA / EASA$-$PH)\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\Delta$F1 [95\% CI]\\{}(higher/lower)\end{tabular} & \begin{tabular}[b]{@{}c@{}}$\Delta$Recall\\{}[95\% CI]\end{tabular} \\
+\midrule
+IoT-DIAD, corrected labels & observed & 10/30 & 3.9 [0.0, 6.3] & $|\Delta$FPR$|$ 0.06 pp & 0.740 / 0.739 & $+0.001$ [-0.013, +0.017] (4/6) & $+0.005$ [-0.022, +0.034] \\
+ & interpolated & 12/30 & 4.7 [0.9, 8.4] & bracket 4.0 pp, max 7.7 & 0.683 / 0.700 & $-0.018$ [-0.034, -0.002] (2/10) & $-0.031$ [-0.059, -0.002] \\
+TON\_IoT, dataset labels & observed & 3/30 & 12.2 [0.0, 19.4] & $|\Delta$FPR$|$ 0.23 pp & 0.335 / 0.670 & $-0.335$ (0/3) & $-0.406$ \\
+ & interpolated & 5/30 & 18.9 [9.2, 28.4] & bracket 20.8 pp, max 29.5 & 0.491 / 0.482 & $+0.009$ [-0.003, +0.021] (3/2) & $+0.018$ [-0.013, +0.045] \\
+\bottomrule
+\end{tabular}}
+\tabnote{The same rules as main text Table~16 apply, including its CI rule, with EASA$-$PH at its 2\% target as the reference and EASA as the varied configuration. EASA is evaluated along the operating curve obtained by increasing the calibration target, with targets of 2\%, 3\%, 4\% and 6\% under the corrected labels and 2\%, 4\% and 8\% on TON\_IoT. $\Delta$ remains EASA $-$ EASA$-$PH. The mean interpolation bracket width is 4.0 percentage points for IoT-DIAD and 20.8 percentage points for TON\_IoT. These are coarse operating-point estimates and are not used to establish a general ranking}
+\end{table}
